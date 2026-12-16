@@ -9,10 +9,11 @@ import { SessionApiService } from '../../../../core/service/session-api.service'
 import { MaterialModule } from "../../../../shared/material.module";
 import { CommonModule } from "@angular/common";
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FlexLayoutModule } from '@angular/flex-layout';
 
 @Component({
   selector: 'app-form',
-  imports: [CommonModule, MaterialModule, RouterLink],
+  imports: [CommonModule, MaterialModule, RouterLink, FlexLayoutModule],
   templateUrl: './form.component.html',
   styleUrls: ['./form.component.scss']
 })

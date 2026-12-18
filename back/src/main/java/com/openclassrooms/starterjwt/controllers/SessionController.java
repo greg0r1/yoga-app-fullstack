@@ -1,7 +1,6 @@
 package com.openclassrooms.starterjwt.controllers;
 
 import com.openclassrooms.starterjwt.dto.SessionDto;
-import com.openclassrooms.starterjwt.exception.NotFoundException;
 import com.openclassrooms.starterjwt.mapper.SessionMapper;
 import com.openclassrooms.starterjwt.models.Session;
 import com.openclassrooms.starterjwt.services.SessionService;
@@ -36,10 +35,6 @@ public class SessionController {
     public ResponseEntity<?> findById(@PathVariable("id") String id) {
         Session session = this.sessionService.getById(Long.valueOf(id));
 
-        if (session == null) {
-            throw new NotFoundException();
-        }
-
         return ResponseEntity.ok().body(this.sessionMapper.toDto(session));
     }
 
@@ -68,14 +63,9 @@ public class SessionController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<?> save(@PathVariable("id") String id) {
-        Session session = this.sessionService.getById(Long.valueOf(id));
-
-        if (session == null) {
-            throw new NotFoundException();
-        }
-
+    public ResponseEntity<?> delete(@PathVariable("id") String id) {
         this.sessionService.delete(Long.parseLong(id));
+
         return ResponseEntity.ok().build();
     }
 

@@ -1,7 +1,7 @@
 package com.openclassrooms.starterjwt.exception;
 
-import com.openclassrooms.starterjwt.payload.response.MessageResponse;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -9,17 +9,17 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler({NumberFormatException.class, BadRequestException.class})
-    public ResponseEntity<Void> handleBadRequestException() {
-        return ResponseEntity.badRequest().build();
+    public ProblemDetail handleBadRequestException() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Bad Request");
     }
 
     @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<Void> handleNotFoundException() {
-        return ResponseEntity.notFound().build();
+    public ProblemDetail handleNotFoundException() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "Not Found");
     }
 
     @ExceptionHandler(EmailAlreadyTakenException.class)
-    public ResponseEntity<MessageResponse> handleNEmailAlreadyTakenException(EmailAlreadyTakenException exception) {
-        return ResponseEntity.badRequest().body(new MessageResponse(exception.getMessage()));
+    public ProblemDetail handleEmailAlreadyTakenException(EmailAlreadyTakenException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 }

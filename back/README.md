@@ -75,8 +75,6 @@ Les traces logs devraient ressemblées à ceci :
 	Maximum pool size: undefined/unknown
 [back] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
 [back] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-[back] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
-[back] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
 [back] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
 [back] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
 [back] [           main] c.o.s.SpringBootSecurityJwtApplication   : Started SpringBootSecurityJwtApplication in 10.354 seconds (process running for 11.197)
@@ -95,7 +93,7 @@ Dans l'onglet ```Exec```, il faut :
     ```
     mysql -u user_test -p
     ```
-   L'invite de commande demandera le mot de passe. Il est : ```test_password```.
+   L'invite de commande demandera le mot de passe. C'est la valeur de `DB_PASSWORD` dans votre fichier `.env`.
 
 
 2. Se connecter au schéma de base de données `test`. Dans l'invite de commande, tapez la commande ci-dessous :
@@ -126,6 +124,14 @@ La capture d'écran ci-dessous résume les étapes précédentes :
 
 ![2-docker-desktop-bdd](pictures/2-docker-desktop-bdd.png)
 
+
+### Base créée avant l'ajout de plusieurs sessions par professeur
+
+Une base existante garde un index unique sur `sessions.teacher_id`, que `ddl-auto: update` ne supprime pas. Il faut le retirer une fois à la main (une base neuve n'est pas concernée) :
+
+```sql
+ALTER TABLE sessions ADD INDEX idx_sessions_teacher (teacher_id), DROP INDEX UKj01m3te676lnn3e956dg7s2mr;
+```
 
 ## Ressources
 

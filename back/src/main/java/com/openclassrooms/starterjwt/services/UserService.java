@@ -3,8 +3,10 @@ package com.openclassrooms.starterjwt.services;
 import com.openclassrooms.starterjwt.exception.NotFoundException;
 import com.openclassrooms.starterjwt.exception.UnauthorizedException;
 import com.openclassrooms.starterjwt.models.User;
+import com.openclassrooms.starterjwt.repository.SessionRepository;
 import com.openclassrooms.starterjwt.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 
@@ -12,16 +14,21 @@ import java.util.Objects;
 public class UserService {
     private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository) {
+    private final SessionRepository sessionRepository;
+
+    public UserService(UserRepository userRepository, SessionRepository sessionRepository) {
         this.userRepository = userRepository;
+        this.sessionRepository = sessionRepository;
     }
 
+    @Transactional
     public void delete(Long id, String username) {
         User user = this.findById(id);
         if (!Objects.equals(username, user.getEmail())) {
             throw new UnauthorizedException("Unauthorized");
         }
-        this.userRepository.deleteById(id);
+        this.sessionRepository.findByUsersId(id).forEach(session -> session.getUsers().remove(user));
+        this.userRepository.delete(user);
     }
 
     public User findById(Long id) {

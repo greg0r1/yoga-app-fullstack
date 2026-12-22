@@ -7,6 +7,7 @@ import com.openclassrooms.starterjwt.models.User;
 import com.openclassrooms.starterjwt.repository.SessionRepository;
 import com.openclassrooms.starterjwt.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -23,6 +24,7 @@ public class SessionService {
     }
 
     public Session create(Session session) {
+        session.setId(null);
         return this.sessionRepository.save(session);
     }
 
@@ -39,9 +41,14 @@ public class SessionService {
         return this.sessionRepository.findById(id).orElseThrow(NotFoundException::new);
     }
 
+    @Transactional
     public Session update(Long id, Session session) {
-        session.setId(id);
-        return this.sessionRepository.save(session);
+        Session existing = this.getById(id);
+        existing.setName(session.getName())
+                .setDate(session.getDate())
+                .setDescription(session.getDescription())
+                .setTeacher(session.getTeacher());
+        return this.sessionRepository.save(existing);
     }
 
     public void participate(Long id, Long userId) {

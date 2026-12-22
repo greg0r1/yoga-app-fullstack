@@ -40,7 +40,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString
+@ToString(exclude = "users")
 public class Session {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

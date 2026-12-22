@@ -6,6 +6,7 @@ import com.openclassrooms.starterjwt.models.Session;
 import com.openclassrooms.starterjwt.services.SessionService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -43,6 +44,7 @@ public class SessionController {
         return ResponseEntity.ok().body(this.sessionMapper.toDto(sessions));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping()
     public ResponseEntity<?> create(@Valid @RequestBody SessionDto sessionDto) {
         Session session = this.sessionService.create(this.sessionMapper.toEntity(sessionDto));
@@ -50,6 +52,7 @@ public class SessionController {
         return ResponseEntity.ok().body(this.sessionMapper.toDto(session));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("{id}")
     public ResponseEntity<?> update(@PathVariable("id") String id, @Valid @RequestBody SessionDto sessionDto) {
         Session session = this.sessionService.update(Long.parseLong(id), this.sessionMapper.toEntity(sessionDto));
@@ -57,6 +60,7 @@ public class SessionController {
         return ResponseEntity.ok().body(this.sessionMapper.toDto(session));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("{id}")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         this.sessionService.delete(Long.parseLong(id));
@@ -64,6 +68,7 @@ public class SessionController {
         return ResponseEntity.ok().build();
     }
 
+    @PreAuthorize("#userId == principal.id.toString()")
     @PostMapping("{id}/participate/{userId}")
     public ResponseEntity<?> participate(@PathVariable("id") String id, @PathVariable("userId") String userId) {
         this.sessionService.participate(Long.parseLong(id), Long.parseLong(userId));
@@ -71,6 +76,7 @@ public class SessionController {
         return ResponseEntity.ok().build();
     }
 
+    @PreAuthorize("#userId == principal.id.toString()")
     @DeleteMapping("{id}/participate/{userId}")
     public ResponseEntity<?> noLongerParticipate(@PathVariable("id") String id, @PathVariable("userId") String userId) {
         this.sessionService.noLongerParticipate(Long.parseLong(id), Long.parseLong(userId));

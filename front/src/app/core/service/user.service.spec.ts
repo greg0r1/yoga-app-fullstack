@@ -1,22 +1,55 @@
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { expect } from '@jest/globals';
 
 import { UserService } from './user.service';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { User } from '../models/user.interface';
 
 describe('UserService', () => {
   let service: UserService;
+  let httpMock: HttpTestingController;
+  const user: User = {
+    id: 1,
+    email: 'yoga@studio.com',
+    lastName: 'Admin',
+    firstName: 'Admin',
+    admin: true,
+    password: 'test!1234',
+    createdAt: new Date('2024-01-01'),
+    updatedAt: new Date('2024-01-01'),
+  };
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports:[
-        HttpClientModule
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting()
       ]
     });
     service = TestBed.inject(UserService);
+    httpMock = TestBed.inject(HttpTestingController);
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  afterEach(() => {
+    httpMock.verify();
+  });
+
+  it('should get user by id', () => {
+    service.getById('1').subscribe((result) => {
+      expect(result).toEqual(user);
+    });
+    const req = httpMock.expectOne('api/user/1');
+    expect(req.request.method).toBe('GET');
+    req.flush(user);
+  });
+
+  it('should delete user by id', () => {
+    let done = false;
+    service.delete('1').subscribe(() => (done = true));
+    const req = httpMock.expectOne('api/user/1');
+    expect(req.request.method).toBe('DELETE');
+    req.flush(null);
+    expect(done).toBe(true);
   });
 });

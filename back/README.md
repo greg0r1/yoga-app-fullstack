@@ -18,6 +18,12 @@ Backend de l'application Yoga App !.
 ## Démarrage du back
 Pour démarrer le back, il :
 - démarrer Docker-Desktop sur votre poste de travail local.
+- copier `.env.example` en `.env` et renseigner les valeurs (`TOKEN_SECRET` : `openssl rand -hex 64`) :
+
+```bash
+cp .env.example .env
+```
+
 - lancer une console, se placer à la racine du projet et exécuter la commande Maven :
 ```
 mvn spring-boot:run
@@ -125,6 +131,8 @@ La capture d'écran ci-dessous résume les étapes précédentes :
 
 
 ### Collection Postman
+
+Après import, renseigner les variables `adminEmail`, `adminPassword` et `userPassword`, puis copier dans `token` le jeton renvoyé par la requête de connexion.
 
 Importez la collection Postman
 
